@@ -8,6 +8,14 @@
   // הקוד הזה נכתב פעם אחת ב-gvulot-eruv/ ומועתק לתוסף טהרת כהנים (tools/sync-ui.sh). כל תוסף נותן site.js עם
   // window.SITE: שם, טקסטים (text), רשימות (hospitals, orgs…), שכבות למפה ותצוגות (views). בלי site.js — ברירות המחדל כאן הן של העירוב.
   const S = window.SITE || {};
+  (function splash() {
+    const sp = S.splash || { img: 'icon.png', text: 'Presented by Hadabadra' };
+    const el = document.createElement('div'); el.className = 'hb-splash'; el.setAttribute('role', 'presentation');
+    el.innerHTML = '<img src="' + sp.img + '" alt=""><b>' + (S.title || 'גבולות עירוב') + '</b><small>' + sp.text + '</small>';
+    const go = () => { el.classList.add('out'); setTimeout(() => el.remove(), 350); };
+    el.addEventListener('click', go); setTimeout(go, 2000);
+    (document.body || document.documentElement).appendChild(el);
+  })();
   const IS_ERUV = !S.id || S.id === 'com.hadabadra.gvulot-eruv';
   const T = Object.assign({
     name: 'גבולות עירוב', home: 'כל הארץ', homeTitle: 'גבולות העירובים השכונתיים', mapsWord: 'מפות', mapsWordCity: 'מפות עירוב', areasWord: 'שכונות',
@@ -1193,6 +1201,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.1.5', ["מפה: הנקודות הן נעצים קטנים שהחוד שלהם במקום עצמו, במקום עיגולים גדולים שהסתירו את המפה ([#33](https://github.com/Hadabadra/gvulot-eruv/issues/33)).", "קובץ מפות: קובץ ה-MBTiles הגדול של מפת ישראל נטען עכשיו ([Prayer-pointA#67](https://github.com/Hadabadra/Prayer-pointA/issues/67)).", "יומן השינויים באודות נפתח בכפתור, וסגור כברירת מחדל ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).", "מסך פתיחה לשתי שניות עם סמל התוסף ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34))."]],
     ['3.1.4', ['עדכון אוטומטי מהמקורות (2026-12-03): עירובין בחו"ל']],
     ['3.1.3', ["מפה: כפתור \"הורדת מפת ישראל איכותית\" ליד \"טעינת קובץ מפות…\" — קובץ PMTiles/MBTiles של ישראל מ-OpenStreetMap עם שמות בעברית, נבנה ומתעדכן אוטומטית ([Hadabadra/madaei-hatanach#536](https://github.com/Hadabadra/madaei-hatanach/issues/536))"]],
     ['3.1.2', ["כל ייצוא והדפסה (קבצים, PDF, הדפסה) נושאים \"כל הזכויות שמורות\" וקישור להורדת התוסף בחנות ובגיטהאב."]],
@@ -1250,7 +1259,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.1.4');
+  const VERSION = pick('version', '3.1.5');
 
   // ── אודות ───────────────────────────────────────────────────
   function openHalacha() {
@@ -1361,8 +1370,8 @@
       <h3 class="info-h">המפה המשותפת</h3>
       <p>לשונית המפה משותפת לארבעה תוספים: כיוון תפילה, מקוואות, גבולות עירוב ועינים למקרא. הקוד במקום אחד (Hadabadra/Mikvaot, תיקייה shared), וכל תיקון מגיע לכולם. בכפתור השכבות שעל המפה פותחים את השכבות של התוספים האחרים באותו מקום.</p>
       ${state.offline ? '' : `<p>${[['הסבר על המפה המשותפת', 'https://github.com/Hadabadra/Mikvaot/blob/main/shared/map-core/SHARED-MAP.md'], ['הקוד של המפה', 'https://github.com/Hadabadra/Mikvaot/tree/main/shared/map-core'], ['כיוון תפילה בחנות', 'https://otzaria.org/plugins/6ac80057bd083fcc18562fa0'], ['מקוואות בחנות', 'https://otzaria.org/plugins/6ad9c9c92917198d739939b7'], ['עינים למקרא בחנות', 'https://otzaria.org/plugins/6a671db1dd175558ae6f20ac']].map(([a, u]) => `<button class="btn text" data-url="${u}">${a}</button>`).join(' ')}</p>`}
-      <details class="cl" open><summary><b>יומן שינויים</b> · גרסה ${VERSION}</summary>
-        ${CHANGELOG.map((c, i) => `<p><b>${esc(c[0])}</b></p><ul>${c[1].map(t => `<li>${mdLinks(t)}</li>`).join('')}</ul>`).join('')}</details>
+      <p><button class="btn tonal" data-cl-toggle aria-expanded="false">יומן שינויים · גרסה ${VERSION}</button></p>
+      <div class="cl" hidden>${CHANGELOG.map((c, i) => `<p><b>${esc(c[0])}</b></p><ul>${c[1].map(t => `<li>${mdLinks(t)}</li>`).join('')}</ul>`).join('')}</div>
       <p><button class="btn tonal" data-mapdev>מפה</button></p>
       <p><button class="btn text" data-url="${REPO}/blob/main/${pick('planPath', 'gvulot-eruv-docs/PLAN.md')}">התכנון המלא בגיטהאב</button>
       <button class="btn text" data-url="${REPO}/releases">כל הגרסאות</button>
@@ -1389,6 +1398,8 @@
     e.preventDefault(); e.stopPropagation(); openLink(h);
   }, true);
   document.addEventListener('click', e => {
+    const cb = e.target.closest('[data-cl-toggle]');
+    if (cb) { const d = cb.parentElement.nextElementSibling; d.hidden = !d.hidden; cb.setAttribute('aria-expanded', String(!d.hidden)); return; }
     const tp = e.target.closest('[data-plugin]');
     if (tp) { const sb = SIBLINGS.find(x => x.id === tp.dataset.plugin); call('plugin.openOther', { pluginId: tp.dataset.plugin, param: { type: 'open', from: S.id || '' } }).then(r => { if (!r || !r.success) { toast('התוסף "' + (sb ? sb.name : '') + '" אינו מותקן — דף החנות'); if (sb) openLink(sb.store); } }); return; }
     const t = e.target.closest('[data-open-map],[data-city],[data-phone],[data-fav],[data-url],[data-add-map],[data-del-map],[data-src],[data-doc],[data-view],[data-abroad],[data-hosp],[data-sec],[data-toggle-toolbar],[data-mapdev],[data-line]');

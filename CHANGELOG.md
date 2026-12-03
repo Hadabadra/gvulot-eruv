@@ -2,8 +2,18 @@
 
 גרסאות קודמות: בקובץ README.md ("מה חדש") וביומן השינויים בתוך התוסף.
 
-## 3.1.3 — 01.12.2026 · הפיתוח מושהה
+## 3.1.5 — 03.12.2026 · הפיתוח מושהה
 - **הפיתוח מושהה.** מחכים למי שרוצה להמשיך בפיתוח: [קוד המקור](https://github.com/Hadabadra/gvulot-eruv) · [בקשת הצטרפות](https://github.com/Hadabadra/gvulot-eruv/issues/new)
+- גבולות עירוב וטהרת כהנים: מפה: הנקודות הן נעצים קטנים שהחוד שלהם במקום עצמו, במקום עיגולים גדולים שהסתירו את המפה ([#33](https://github.com/Hadabadra/gvulot-eruv/issues/33)).
+- גבולות עירוב וטהרת כהנים: קובץ מפות: קובץ ה-MBTiles הגדול של מפת ישראל נטען עכשיו ([Prayer-pointA#67](https://github.com/Hadabadra/Prayer-pointA/issues/67)).
+- גבולות עירוב וטהרת כהנים: יומן השינויים באודות נפתח בכפתור, וסגור כברירת מחדל ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).
+- גבולות עירוב: מסך פתיחה לשתי שניות עם סמל התוסף ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).
+- טהרת כהנים: מסך פתיחה לשתי שניות עם סמל ההתאחדות — ״מוגש על ידי התאחדות טהרת הכהנים״ ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).
+
+## 3.1.4 — 03.12.2026
+- גבולות עירוב: עדכון אוטומטי מהמקורות (עירובין בחו"ל).
+
+## 3.1.3 — 01.12.2026
 - גבולות עירוב וטהרת כהנים: מפה: כפתור "הורדת מפת ישראל איכותית" ליד "טעינת קובץ מפות…" — קובץ PMTiles/MBTiles של ישראל מ-OpenStreetMap עם שמות בעברית, נבנה ומתעדכן אוטומטית ([Hadabadra/madaei-hatanach#536](https://github.com/Hadabadra/madaei-hatanach/issues/536))
 
 ## 3.1.2 — 01.12.2026
