@@ -2,8 +2,13 @@
 
 גרסאות קודמות: בקובץ README.md ("מה חדש") וביומן השינויים בתוך התוסף.
 
-## 3.1.5 — 03.12.2026 · הפיתוח מושהה
-- **הפיתוח מושהה.** מחכים למי שרוצה להמשיך בפיתוח: [קוד המקור](https://github.com/Hadabadra/gvulot-eruv) · [בקשת הצטרפות](https://github.com/Hadabadra/gvulot-eruv/issues/new)
+## 3.2.0 — 06.12.2026
+- **מאת חד בדרא (Hadabadra):** שמחתי לעזור ולהעמיד את התוספים לרשות הכלל. פרשתי מהמשך הפיתוח, כי הוא גזל מזמן הלימוד. תודה לחיים אליעזר שלמה שממשיך לעזור — ומי שרוצה להצטרף, מוזמן: [קוד המקור](https://github.com/Hadabadra/gvulot-eruv) · [בקשת הצטרפות](https://github.com/Hadabadra/gvulot-eruv/issues/new) · [⭐ דירוג ״גבולות עירוב״](https://otzaria.org/plugins/6ad93b5d2917198d73992a9d) · [⭐ דירוג ״טהרת כהנים״](https://otzaria.org/plugins/6af5c07506096e8fb9b1aaa1)
+- טהרת כהנים: מציג ה-PDF לא קרס עוד כשהטעינה שלו מתעכבת — נטען מחדש לבד, ואם לא — הודעה ברורה ([#36](https://github.com/Hadabadra/gvulot-eruv/issues/36))
+- היסטוריית הפניות: ״📜 הפניות ששלחתי״ — כל פנייה במלואה, מצבה וקישור לגיט; דיווח בטלפון 077-222-75-45 שלוחה 1 ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))
+- _נארז ע״י: C_
+
+## 3.1.5 — 03.12.2026
 - גבולות עירוב וטהרת כהנים: מפה: הנקודות הן נעצים קטנים שהחוד שלהם במקום עצמו, במקום עיגולים גדולים שהסתירו את המפה ([#33](https://github.com/Hadabadra/gvulot-eruv/issues/33)).
 - גבולות עירוב וטהרת כהנים: קובץ מפות: קובץ ה-MBTiles הגדול של מפת ישראל נטען עכשיו ([Prayer-pointA#67](https://github.com/Hadabadra/Prayer-pointA/issues/67)).
 - גבולות עירוב וטהרת כהנים: יומן השינויים באודות נפתח בכפתור, וסגור כברירת מחדל ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).
