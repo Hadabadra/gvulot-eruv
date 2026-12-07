@@ -699,7 +699,10 @@
   async function getPdf(d) {
     // כמו בצופה PDF+OCR: הבנייה הרגילה (לא מודול) של pdf.js ו-worker בנתיב יחסי
     if (!pdfLib) {
-      pdfLib = window.pdfjsLib; if (!pdfLib) throw new Error('pdf.js missing');
+      // #36 (טהרת כהנים): אם pdf.js לא נטען עם הדף (טעינה שנכשלה/התעכבה) — טוענים אותו עכשיו, ורק אם גם זה נכשל מודיעים
+      if (!window.pdfjsLib) await new Promise(res => { const s = document.createElement('script'); s.src = './pdfjs/pdf.min.js'; s.onload = s.onerror = () => res(); document.head.appendChild(s); });
+      pdfLib = window.pdfjsLib;
+      if (!pdfLib) { const err = new Error('מציג ה-PDF לא נטען. נסו לסגור ולפתוח את התוסף; אם זה חוזר — התקינו מחדש מהחנות.'); err.userFacing = true; throw err; }
       pdfLib.GlobalWorkerOptions.workerSrc = './pdfjs/pdf.worker.min.js';
     }
     if (!pdfDocs.has(d.id)) pdfDocs.set(d.id, loadPdfData(d.id).then(data => pdfLib.getDocument({ data, isEvalSupported: false, enableXfa: false, disableFontFace: true, // #9: בלי זה גופני Word העבריים מצוירים משובשים בחוברת שיורדת (כמו בשיח רינה)
@@ -732,7 +735,7 @@
       if (pageCache.size > 12) { const [k0, u0] = pageCache.entries().next().value; if (img.src !== u0) { URL.revokeObjectURL(u0); pageCache.delete(k0); } }
       return u;
     })();
-    pending.set(key, job); job.finally(() => pending.delete(key));
+    pending.set(key, job); job.finally(() => pending.delete(key)).catch(() => {});   // #36: בלי catch כאן הדחייה נתפסה כקריסה
     return job;
   }
   const turn = k => { if (V.doc) openDoc(V.doc.id, V.page + k); };
@@ -1201,6 +1204,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.2.0', ["טהרת כהנים: מציג ה-PDF לא קרס עוד כשהטעינה שלו מתעכבת — נטען מחדש לבד, ואם לא — הודעה ברורה ([#36](https://github.com/Hadabadra/gvulot-eruv/issues/36))","היסטוריית הפניות: ״📜 הפניות ששלחתי״ — כל פנייה במלואה, מצבה וקישור לגיט; דיווח בטלפון 077-222-75-45 שלוחה 1 ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.1.5', ["מפה: הנקודות הן נעצים קטנים שהחוד שלהם במקום עצמו, במקום עיגולים גדולים שהסתירו את המפה ([#33](https://github.com/Hadabadra/gvulot-eruv/issues/33)).", "קובץ מפות: קובץ ה-MBTiles הגדול של מפת ישראל נטען עכשיו ([Prayer-pointA#67](https://github.com/Hadabadra/Prayer-pointA/issues/67)).", "יומן השינויים באודות נפתח בכפתור, וסגור כברירת מחדל ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).", "מסך פתיחה לשתי שניות עם סמל התוסף ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34))."]],
     ['3.1.4', ['עדכון אוטומטי מהמקורות (2026-12-03): עירובין בחו"ל']],
     ['3.1.3', ["מפה: כפתור \"הורדת מפת ישראל איכותית\" ליד \"טעינת קובץ מפות…\" — קובץ PMTiles/MBTiles של ישראל מ-OpenStreetMap עם שמות בעברית, נבנה ומתעדכן אוטומטית ([Hadabadra/madaei-hatanach#536](https://github.com/Hadabadra/madaei-hatanach/issues/536))"]],
@@ -1259,7 +1263,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.1.5');
+  const VERSION = pick('version', '3.2.0');
 
   // ── אודות ───────────────────────────────────────────────────
   function openHalacha() {
@@ -1364,7 +1368,8 @@
       ${window.CrashReport ? '<h3 class="info-h">דיווח תקלות</h3><label class="ap-set"><span>הצעת דיווח קריסה<small>כשמשהו נתקע — הודעה קטנה, פעם אחת בכל הפעלה, שמציעה לשלוח דיווח דרך אוצריא (רק באישורכם)</small></span><input type="checkbox" id="cr-sw" checked></label>' : ''}
       <h3 class="info-h">שליחת תגובה</h3>
       <textarea id="fbText" rows="3" placeholder="${esc(T.fbPlaceholder)}"></textarea>
-      <div class="sheet-actions"><button class="btn filled" id="fbSend">שליחה</button></div>
+      <div class="sheet-actions"><button class="btn filled" id="fbSend">שליחה</button>${window.HB_REPORTS ? '<button class="btn tonal" id="fbHist" onclick="HB_REPORTS.open()">📜 הפניות ששלחתי</button>' : ''}</div>
+      <p class="src">אפשר לדווח גם בטלפון: 077-222-75-45 שלוחה 1.</p>
       <h3 class="info-h">בתכנון</h3>
       <ul class="tasks">${OPEN_TASKS.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <h3 class="info-h">המפה המשותפת</h3>
