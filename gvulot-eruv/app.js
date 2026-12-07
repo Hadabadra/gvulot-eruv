@@ -1204,6 +1204,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.2.1', ["הוסר זמנית מספר הדיווח בטלפון, עד שהשלוחה תיבדק ותעבוד ([#40](https://github.com/Hadabadra/gvulot-eruv/issues/40))"]],
     ['3.2.0', ["טהרת כהנים: מציג ה-PDF לא קרס עוד כשהטעינה שלו מתעכבת — נטען מחדש לבד, ואם לא — הודעה ברורה ([#36](https://github.com/Hadabadra/gvulot-eruv/issues/36))","היסטוריית הפניות: ״📜 הפניות ששלחתי״ — כל פנייה במלואה, מצבה וקישור לגיט; דיווח בטלפון 077-222-75-45 שלוחה 1 ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.1.5', ["מפה: הנקודות הן נעצים קטנים שהחוד שלהם במקום עצמו, במקום עיגולים גדולים שהסתירו את המפה ([#33](https://github.com/Hadabadra/gvulot-eruv/issues/33)).", "קובץ מפות: קובץ ה-MBTiles הגדול של מפת ישראל נטען עכשיו ([Prayer-pointA#67](https://github.com/Hadabadra/Prayer-pointA/issues/67)).", "יומן השינויים באודות נפתח בכפתור, וסגור כברירת מחדל ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).", "מסך פתיחה לשתי שניות עם סמל התוסף ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34))."]],
     ['3.1.4', ['עדכון אוטומטי מהמקורות (2026-12-03): עירובין בחו"ל']],
@@ -1263,7 +1264,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.2.0');
+  const VERSION = pick('version', '3.2.1');
 
   // ── אודות ───────────────────────────────────────────────────
   function openHalacha() {
@@ -1369,7 +1370,6 @@
       <h3 class="info-h">שליחת תגובה</h3>
       <textarea id="fbText" rows="3" placeholder="${esc(T.fbPlaceholder)}"></textarea>
       <div class="sheet-actions"><button class="btn filled" id="fbSend">שליחה</button>${window.HB_REPORTS ? '<button class="btn tonal" id="fbHist" onclick="HB_REPORTS.open()">📜 הפניות ששלחתי</button>' : ''}</div>
-      <p class="src">אפשר לדווח גם בטלפון: 077-222-75-45 שלוחה 1.</p>
       <h3 class="info-h">בתכנון</h3>
       <ul class="tasks">${OPEN_TASKS.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <h3 class="info-h">המפה המשותפת</h3>
