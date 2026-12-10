@@ -1204,6 +1204,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.2.2', ["🎉 **ברכות לחיים אליעזר שלמה** לרגל הצטרפותו להמשך הפיתוח, אחרי שחד בדרא, המפתח הראשי, השהה את עבודתו — ורוב תודות לו! רוצים לפרגן? [תנו לו כוכב בגיטהאב](https://github.com/shlomyeisenberg-LANG). מי שעוד רוצה לעזור בפיתוח — מוזמן.", "ההודעה בהגדרות: חד בדרא השהה את עבודתו, והפיתוח ממשיך; קישור לתת כוכב לחיים אליעזר שלמה ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.2.1', ["הוסר זמנית מספר הדיווח בטלפון, עד שהשלוחה תיבדק ותעבוד ([#40](https://github.com/Hadabadra/gvulot-eruv/issues/40))"]],
     ['3.2.0', ["טהרת כהנים: מציג ה-PDF לא קרס עוד כשהטעינה שלו מתעכבת — נטען מחדש לבד, ואם לא — הודעה ברורה ([#36](https://github.com/Hadabadra/gvulot-eruv/issues/36))","היסטוריית הפניות: ״📜 הפניות ששלחתי״ — כל פנייה במלואה, מצבה וקישור לגיט; דיווח בטלפון 077-222-75-45 שלוחה 1 ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.1.5', ["מפה: הנקודות הן נעצים קטנים שהחוד שלהם במקום עצמו, במקום עיגולים גדולים שהסתירו את המפה ([#33](https://github.com/Hadabadra/gvulot-eruv/issues/33)).", "קובץ מפות: קובץ ה-MBTiles הגדול של מפת ישראל נטען עכשיו ([Prayer-pointA#67](https://github.com/Hadabadra/Prayer-pointA/issues/67)).", "יומן השינויים באודות נפתח בכפתור, וסגור כברירת מחדל ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).", "מסך פתיחה לשתי שניות עם סמל התוסף ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34))."]],
@@ -1264,7 +1265,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.2.1');
+  const VERSION = pick('version', '3.2.2');
 
   // ── אודות ───────────────────────────────────────────────────
   function openHalacha() {
