@@ -1204,6 +1204,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.3.0', ["בחלון אודות, בתחתית: \"כל הזכויות שמורות\" — בנוסף לייצוא ולהדפסה שכבר נושאים אותו ([#43](https://github.com/Hadabadra/gvulot-eruv/issues/43))", "\"הפניות ששלחתי\": ליד כל פנייה רואים אם נשלחה מאוצריא או מחכה לשליחה, ואת מספר הפנייה בגיט — מתעדכן לבד כשיש רשת, ו\"טופלה\" כשהיא נסגרת ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))", "טהרת כהנים: יומן השינויים שבתוך התוסף מראה שוב את כל הגרסאות מ-3.2.0, כולל שורת הברכה ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.2.3', ["תוקנה קריסה בהעתקת קישור כשחלון התוסף אינו בפוקוס (הקוד המשותף ממקוואות) ([#66](https://github.com/Hadabadra/Mikvaot/issues/66))"]],
     ['3.2.2', ["🎉 **ברכות לחיים אליעזר שלמה** לרגל הצטרפותו להמשך הפיתוח, אחרי שחד בדרא, המפתח הראשי, השהה את עבודתו — ורוב תודות לו! רוצים לפרגן? [תנו לו כוכב בגיטהאב](https://github.com/shlomyeisenberg-LANG). מי שעוד רוצה לעזור בפיתוח — מוזמן.", "ההודעה בהגדרות: חד בדרא השהה את עבודתו, והפיתוח ממשיך; קישור לתת כוכב לחיים אליעזר שלמה ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.2.1', ["הוסר זמנית מספר הדיווח בטלפון, עד שהשלוחה תיבדק ותעבוד ([#40](https://github.com/Hadabadra/gvulot-eruv/issues/40))"]],
@@ -1383,7 +1384,8 @@
       <p><button class="btn text" data-url="${REPO}/blob/main/${pick('planPath', 'gvulot-eruv-docs/PLAN.md')}">התכנון המלא בגיטהאב</button>
       <button class="btn text" data-url="${REPO}/releases">כל הגרסאות</button>
       <button class="btn text" data-url="${STORE}">התוסף בחנות אוצריא</button>
-      ${pick('forumUrl', 'https://otzaria.org/forum/post/45390') ? `<button class="btn text" data-url="${pick('forumUrl', 'https://otzaria.org/forum/post/45390')}">שרשור הדיווחים בפורום אוצריא</button>` : ''}</p>`;
+      ${pick('forumUrl', 'https://otzaria.org/forum/post/45390') ? `<button class="btn text" data-url="${pick('forumUrl', 'https://otzaria.org/forum/post/45390')}">שרשור הדיווחים בפורום אוצריא</button>` : ''}</p>
+      <p class="rights">${esc(window.HB_CREDIT ? HB_CREDIT.line1 : '© כל הזכויות שמורות — ' + T.name + ', תוסף לאוצריא.')}</p>`;
   }
 
   // ── אירועים כלליים ─────────────────────────────────────────
