@@ -1,7 +1,7 @@
 {
   "id": "com.hadabadra.gvulot-eruv",
   "name": "גבולות עירוב",
-  "version": "3.2.3",
+  "version": "3.3.0",
   "description": "מפות העירובים והאחראים, תחום שבת, חוברות \"דרך התחומין\" ועירובין בחו\"ל — מתוך מוקד העירוב ובאישורו. הכל בתוך התוסף, בלי אינטרנט מלבד ההורדה.",
   "author": "לזש\"ק לרמב\"ר ומבק\"י",
   "schemaVersion": 1,
@@ -37,7 +37,8 @@
     "allowlist": [
       "127.0.0.1",
       "localhost",
-      "https://nominatim.openstreetmap.org/search"
+      "https://nominatim.openstreetmap.org/search",
+      "https://api.github.com/search/issues"
     ]
   },
   "contributes": {
