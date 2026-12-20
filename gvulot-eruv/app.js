@@ -1204,11 +1204,12 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.3.1', ["דיווח מתוך התוסף נושא שוב את מספר הגרסה הנכון (במקום 3.1.4), וחלון \"מה חדש\" מופיע שוב אחרי עדכון ומראה את כל השינויים מאז הגרסה הקודמת ([#45](https://github.com/Hadabadra/gvulot-eruv/issues/45))", "מספר הטלפון לדיווח הוסר גם מיומן השינויים שבתוך התוסף, עד שהשלוחה תיבדק ([#40](https://github.com/Hadabadra/gvulot-eruv/issues/40))"]],
     ['3.3.0', ["בחלון אודות, בתחתית: \"כל הזכויות שמורות\" — בנוסף לייצוא ולהדפסה שכבר נושאים אותו ([#43](https://github.com/Hadabadra/gvulot-eruv/issues/43))", "\"הפניות ששלחתי\": ליד כל פנייה רואים אם נשלחה מאוצריא או מחכה לשליחה, ואת מספר הפנייה בגיט — מתעדכן לבד כשיש רשת, ו\"טופלה\" כשהיא נסגרת ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))", "טהרת כהנים: יומן השינויים שבתוך התוסף מראה שוב את כל הגרסאות מ-3.2.0, כולל שורת הברכה ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.2.3', ["תוקנה קריסה בהעתקת קישור כשחלון התוסף אינו בפוקוס (הקוד המשותף ממקוואות) ([#66](https://github.com/Hadabadra/Mikvaot/issues/66))"]],
     ['3.2.2', ["🎉 **ברכות לחיים אליעזר שלמה** לרגל הצטרפותו להמשך הפיתוח, אחרי שחד בדרא, המפתח הראשי, השהה את עבודתו — ורוב תודות לו! רוצים לפרגן? [תנו לו כוכב בגיטהאב](https://github.com/shlomyeisenberg-LANG). מי שעוד רוצה לעזור בפיתוח — מוזמן.", "ההודעה בהגדרות: חד בדרא השהה את עבודתו, והפיתוח ממשיך; קישור לתת כוכב לחיים אליעזר שלמה ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.2.1', ["הוסר זמנית מספר הדיווח בטלפון, עד שהשלוחה תיבדק ותעבוד ([#40](https://github.com/Hadabadra/gvulot-eruv/issues/40))"]],
-    ['3.2.0', ["טהרת כהנים: מציג ה-PDF לא קרס עוד כשהטעינה שלו מתעכבת — נטען מחדש לבד, ואם לא — הודעה ברורה ([#36](https://github.com/Hadabadra/gvulot-eruv/issues/36))","היסטוריית הפניות: ״📜 הפניות ששלחתי״ — כל פנייה במלואה, מצבה וקישור לגיט; דיווח בטלפון 077-222-75-45 שלוחה 1 ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
+    ['3.2.0', ["טהרת כהנים: מציג ה-PDF לא קרס עוד כשהטעינה שלו מתעכבת — נטען מחדש לבד, ואם לא — הודעה ברורה ([#36](https://github.com/Hadabadra/gvulot-eruv/issues/36))","היסטוריית הפניות: ״📜 הפניות ששלחתי״ — כל פנייה במלואה, מצבה וקישור לגיט; דיווח בטלפון (הוסר זמנית ב-3.2.1) ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
     ['3.1.5', ["מפה: הנקודות הן נעצים קטנים שהחוד שלהם במקום עצמו, במקום עיגולים גדולים שהסתירו את המפה ([#33](https://github.com/Hadabadra/gvulot-eruv/issues/33)).", "קובץ מפות: קובץ ה-MBTiles הגדול של מפת ישראל נטען עכשיו ([Prayer-pointA#67](https://github.com/Hadabadra/Prayer-pointA/issues/67)).", "יומן השינויים באודות נפתח בכפתור, וסגור כברירת מחדל ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34)).", "מסך פתיחה לשתי שניות עם סמל התוסף ([#34](https://github.com/Hadabadra/gvulot-eruv/issues/34))."]],
     ['3.1.4', ['עדכון אוטומטי מהמקורות (2026-12-03): עירובין בחו"ל']],
     ['3.1.3', ["מפה: כפתור \"הורדת מפת ישראל איכותית\" ליד \"טעינת קובץ מפות…\" — קובץ PMTiles/MBTiles של ישראל מ-OpenStreetMap עם שמות בעברית, נבנה ומתעדכן אוטומטית ([Hadabadra/madaei-hatanach#536](https://github.com/Hadabadra/madaei-hatanach/issues/536))"]],
@@ -1267,7 +1268,13 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.2.3');
+  const VERSION = pick('version', '3.3.1');
+  // 3.3.1 (#45): חלון "מה חדש" (hb-final) מקבל את הגרסה ואת יומן השינויים מכאן — אותו מקור כמו אודות — ולא מעותק ישן ב-hb-final-data.js
+  window.hbFinalData = () => Object.assign({}, window.HB_FINAL_DATA, {
+    version: VERSION,
+    changelog: CHANGELOG.slice(0, 12).map(c => ({ v: c[0], d: '', items: c[1].map(t => String(t).replace(/\*\*/g, '')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (m, x, u) => /\/issues\/\d+$/.test(u) ? x : x + ' (' + u + ')')) }))
+  });
 
   // ── אודות ───────────────────────────────────────────────────
   function openHalacha() {
