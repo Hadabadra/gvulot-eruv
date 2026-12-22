@@ -9,11 +9,11 @@
   // window.SITE: שם, טקסטים (text), רשימות (hospitals, orgs…), שכבות למפה ותצוגות (views). בלי site.js — ברירות המחדל כאן הן של העירוב.
   const S = window.SITE || {};
   (function splash() {
-    const sp = S.splash || { img: 'icon.png', text: 'Presented by Hadabadra' };
+    const sp = S.splash || { img: 'icon.png', text: 'מאת חד בדרא (Hadabadra)<br>עדיין אין ארגון שתומך בתוסף.<br>החומר מאתר מוקד העירוב (ועוד: רשימת העירובין בחו"ל מוויקיפדיה, פרטי בתי חולים, מועצות דתיות וארגונים מהאתרים הרשמיים שלהם)' };
     const el = document.createElement('div'); el.className = 'hb-splash'; el.setAttribute('role', 'presentation');
     el.innerHTML = '<img src="' + sp.img + '" alt=""><b>' + (S.title || 'גבולות עירוב') + '</b><small>' + sp.text + '</small>';
     const go = () => { el.classList.add('out'); setTimeout(() => el.remove(), 350); };
-    el.addEventListener('click', go); setTimeout(go, 2000);
+    el.addEventListener('click', go); setTimeout(go, 3500);
     (document.body || document.documentElement).appendChild(el);
   })();
   const IS_ERUV = !S.id || S.id === 'com.hadabadra.gvulot-eruv';
