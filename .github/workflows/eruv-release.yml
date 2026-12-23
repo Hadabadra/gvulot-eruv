@@ -70,3 +70,4 @@ jobs:
           otzaria-password: ${{ secrets.OTZARIA_PASSWORD }}
           screenshots: ${{ matrix.screenshots }}
           reports-consent: 'true'
+          update-image: 'true' # הסמל שב-manifest מחליף את תמונת התוסף בחנות

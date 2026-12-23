@@ -9,7 +9,7 @@
   // window.SITE: שם, טקסטים (text), רשימות (hospitals, orgs…), שכבות למפה ותצוגות (views). בלי site.js — ברירות המחדל כאן הן של העירוב.
   const S = window.SITE || {};
   (function splash() {
-    const sp = S.splash || { img: 'icon.png', text: 'מאת חד בדרא (Hadabadra)<br>עדיין אין ארגון שתומך בתוסף.<br>החומר מאתר מוקד העירוב (ועוד: רשימת העירובין בחו"ל מוויקיפדיה, פרטי בתי חולים, מועצות דתיות וארגונים מהאתרים הרשמיים שלהם)' };
+    const sp = S.splash || { img: 'icon.png', text: 'מאת חד בדרא (Hadabadra)<br>עדיין אין ארגון שתומך בתוסף.<span class="hb-src"><img src="moked-logo.png" alt="מוקד העירוב"><span>החומר מאתר מוקד העירוב</span></span>(ועוד: רשימת העירובין בחו"ל מוויקיפדיה, פרטי בתי חולים, מועצות דתיות וארגונים מהאתרים הרשמיים שלהם)' };
     const el = document.createElement('div'); el.className = 'hb-splash'; el.setAttribute('role', 'presentation');
     el.innerHTML = '<img src="' + sp.img + '" alt=""><b>' + (S.title || 'גבולות עירוב') + '</b><small>' + sp.text + '</small>';
     const go = () => { el.classList.add('out'); setTimeout(() => el.remove(), 350); };
@@ -1204,6 +1204,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.3.3', ["עמוד הכניסה ושורת ההודעה: הסמל של מוקד העירוב ליד החומר שלו.", "סמל התוסף: כתוב בו ״אין ארגון תומך״."]],
     ['3.3.2', ["עמוד הכניסה: עדיין אין ארגון שתומך בתוסף, ומקורות החומר."]],
     ['3.3.1', ["דיווח מתוך התוסף נושא שוב את מספר הגרסה הנכון (במקום 3.1.4), וחלון \"מה חדש\" מופיע שוב אחרי עדכון ומראה את כל השינויים מאז הגרסה הקודמת ([#45](https://github.com/Hadabadra/gvulot-eruv/issues/45))", "מספר הטלפון לדיווח הוסר גם מיומן השינויים שבתוך התוסף, עד שהשלוחה תיבדק ([#40](https://github.com/Hadabadra/gvulot-eruv/issues/40))"]],
     ['3.3.0', ["בחלון אודות, בתחתית: \"כל הזכויות שמורות\" — בנוסף לייצוא ולהדפסה שכבר נושאים אותו ([#43](https://github.com/Hadabadra/gvulot-eruv/issues/43))", "\"הפניות ששלחתי\": ליד כל פנייה רואים אם נשלחה מאוצריא או מחכה לשליחה, ואת מספר הפנייה בגיט — מתעדכן לבד כשיש רשת, ו\"טופלה\" כשהיא נסגרת ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))", "טהרת כהנים: יומן השינויים שבתוך התוסף מראה שוב את כל הגרסאות מ-3.2.0, כולל שורת הברכה ([#37](https://github.com/Hadabadra/gvulot-eruv/issues/37))"]],
@@ -1269,7 +1270,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.3.2');
+  const VERSION = pick('version', '3.3.3');
   // 3.3.1 (#45): חלון "מה חדש" (hb-final) מקבל את הגרסה ואת יומן השינויים מכאן — אותו מקור כמו אודות — ולא מעותק ישן ב-hb-final-data.js
   window.hbFinalData = () => Object.assign({}, window.HB_FINAL_DATA, {
     version: VERSION,
