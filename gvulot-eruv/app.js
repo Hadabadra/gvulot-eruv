@@ -1366,6 +1366,7 @@
   function afterInfo() {
     $('#fbSend').onclick = sendFeedback;
     if (window.AchatPromo) AchatPromo.bind($('#infoBody'));
+    { const aps = $('#ap-sw'); if (aps) aps.setAttribute('role', 'switch'); }
     { const crs = $('#cr-sw'); if (crs && window.CrashReport) { CrashReport.ready().then(on => { crs.checked = on; }); crs.onchange = () => CrashReport.setEnabled(crs.checked); } }
     $('#infoScrim').hidden = false; $('#infoClose').focus();
   }
@@ -1374,13 +1375,13 @@
       ${webAboutHTML()}
       <p>קיצורי מקשים: <b>/</b> חיפוש · במציג: <b>+ / -</b> הגדלה, <b>0</b> התאמה, <b>R</b> סיבוב, <b>PageUp/PageDown</b> דפדוף בחוברת, <b>Esc</b> סגירה.
       בספר פתוח: <b>Ctrl+Alt+E</b> פותח את התוסף (אפשר לשנות בהגדרות → קיצורי מקשים).</p>
-      <p><label class="switch"><input type="checkbox" data-toggle-toolbar ${state.settings.toolbar ? 'checked' : ''}> כפתור "${esc(T.name)}" בסרגל העיון</label></p>
+      <p><label class="switch"><input type="checkbox" role="switch" class="pill-sw" data-toggle-toolbar ${state.settings.toolbar ? 'checked' : ''}> כפתור "${esc(T.name)}" בסרגל העיון</label></p>
       <p class="link-mode">קישור חיצוני:
         <label><input type="radio" name="linkMode" value="open" ${state.linkMode === 'open' ? 'checked' : ''}> פתיחה בדפדפן</label>
         <label><input type="radio" name="linkMode" value="copy" ${state.linkMode === 'copy' ? 'checked' : ''}> העתקה</label></p>
       <p>הנתונים עודכנו ב־${esc(D.built)}.</p>
       ${window.AchatPromo ? '<h3 class="info-h">המלצה</h3>' + AchatPromo.aboutHtml() + AchatPromo.settingsHtml() : ''}
-      ${window.CrashReport ? '<h3 class="info-h">דיווח תקלות</h3><label class="ap-set"><span>הצעת דיווח קריסה<small>כשמשהו נתקע — הודעה קטנה, פעם אחת בכל הפעלה, שמציעה לשלוח דיווח דרך אוצריא (רק באישורכם)</small></span><input type="checkbox" id="cr-sw" checked></label>' : ''}
+      ${window.CrashReport ? '<h3 class="info-h">דיווח תקלות</h3><label class="ap-set"><span>הצעת דיווח קריסה<small>כשמשהו נתקע — הודעה קטנה, פעם אחת בכל הפעלה, שמציעה לשלוח דיווח דרך אוצריא (רק באישורכם)</small></span><input type="checkbox" role="switch" class="pill-sw" id="cr-sw" checked></label>' : ''}
       <h3 class="info-h">שליחת תגובה</h3>
       <textarea id="fbText" rows="3" placeholder="${esc(T.fbPlaceholder)}"></textarea>
       <div class="sheet-actions"><button class="btn filled" id="fbSend">שליחה</button>${window.HB_REPORTS ? '<button class="btn tonal" id="fbHist" onclick="HB_REPORTS.open()">📜 הפניות ששלחתי</button>' : ''}</div>
@@ -1527,7 +1528,7 @@
       <div class="chooser-opts">
         <button data-choose="app">${ICON.map}<b>ממשק התוסף</b><span>ערים, מפות, חיפוש וחוברות — בממשק של אוצריא</span></button>
         <button data-choose="web">${ICON.globe}<b>ממשק האתר</b><span>העמודים של ${esc(W.name)}, כמו באתר — בלי אינטרנט</span></button></div>
-      <label class="chooser-rem"><input type="checkbox" id="chRem" checked> לזכור את הבחירה (אפשר להחליף בכל רגע בכפתור למעלה, ובאודות)</label></div>`;
+      <label class="chooser-rem"><input type="checkbox" role="switch" class="pill-sw" id="chRem" checked> לזכור את הבחירה (אפשר להחליף בכל רגע בכפתור למעלה, ובאודות)</label></div>`;
     document.body.appendChild(d);
   }
   function webInit() {
