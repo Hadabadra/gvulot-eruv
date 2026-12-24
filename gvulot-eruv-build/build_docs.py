@@ -32,6 +32,10 @@ SUMMARY = {
                              "near": "יד בנימין, חפץ חיים, חלק מגני טל", "eruv": "החלק הנוסף של גני טל", "far": "יסודות, בני ראם"},
 }
 
+# אזהרה מודגשת על חומר שאינו מעודכן (בבקשת בעלת הפרויקט, 24/12/2026)
+WARNING = {
+    "techum-beit-shemesh": "החומר אינו מעודכן: המאמר נערך לפני כ-6 שנים, ומאז נוספו בבית שמש שכונות רבות והיו שינויים רבים. ממתינים לחומר מעודכן ממוקד העירוב — יש לברר מולם לפני שמסתמכים על המאמר.",
+}
 # חלקי חוברת לפי עיר: בדף העיר נפתח רק החלק שלה (עמודי PDF; חלק ב' של דרך התחומין מתחיל בשער בעמ' 79)
 PARTS = {"derech-ab": [
     {"title": "חלק א'", "from": 1, "to": 78, "cities": ["בני ברק", "פתח תקוה", "אלעד", "תל אביב", "רמת גן"]},
@@ -66,6 +70,7 @@ def main(out):
         shutil.rmtree(tmp)
         res.append({"id": did, "title": title, "kind": kind, "cities": cities, "url": url,
                     "pages": len(pages), "dims": dims, **({"summary": SUMMARY[did]} if did in SUMMARY else {}),
+                    **({"warning": WARNING[did]} if did in WARNING else {}),
                     **({"parts": PARTS[did]} if did in PARTS else {})})
         print(title, len(pages), file=sys.stderr)
     with open(os.path.join(out, "docs.js"), "w") as f:

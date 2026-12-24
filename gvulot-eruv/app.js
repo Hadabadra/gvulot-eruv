@@ -379,8 +379,10 @@
     return `<button class="doc-card" data-doc="${d.id}"${pt ? ` data-from="${pt.from}" data-to="${pt.to}" data-part="${esc(pt.title)}"` : ''}>
       <img src="${esc(pageSrc(d, 1, true))}" alt="" loading="lazy">
       <div class="meta"><strong>${esc(d.title)}</strong>
-      <span>${pt ? esc(pt.title) + ' · עמ\' ' + pt.from + '–' + pt.to : d.pages + ' עמודים'}${last > 1 ? ' · המשך מעמוד ' + last : ''}</span></div></button>`;
+      <span>${pt ? esc(pt.title) + ' · עמ\' ' + pt.from + '–' + pt.to : d.pages + ' עמודים'}${last > 1 ? ' · המשך מעמוד ' + last : ''}</span>${d.warning ? '<b class="doc-warn-tag">⚠ לא מעודכן</b>' : ''}</div></button>`;
   }
+  // אזהרה מודגשת על מאמר שאינו מעודכן (שדה warning ב-docs.js)
+  function warnHTML(d) { return d && d.warning ? `<div class="doc-warn" role="note"><b>⚠ ${esc(d.warning)}</b></div>` : ''; }
   const SUM_ROWS = [['near', 'מותר ללכת בלי חשש'], ['eruv', 'רק ע"י עירוב תחומין'], ['far', 'אסור גם ע"י עירוב תחומין']];
   function summaryHTML(sm, title) {
     if (!sm) return '';
@@ -391,7 +393,7 @@
     const ds = docsOfCity(c);
     if (!ds.length) return `<div class="techum-empty">${ICON.book}<div>${T.techumEmptyHTML} <button class="chip" data-phone="${esc(D.source.phone)}">${ICON.phone}${esc(D.source.phone)}</button></div></div>`;
     return `<div class="section-title">${esc(T.techumTitle)}</div>
-      ${ds.map(d => summaryHTML(d.summary)).join('')}
+      ${ds.map(d => warnHTML(d) + summaryHTML(d.summary)).join('')}
       <div class="doc-grid">${ds.map(d => docCardHTML(d, c)).join('')}</div>
       <p class="fine">${esc(T.techumFine)}</p>`;
   }
@@ -560,7 +562,7 @@
       <p>מאמרי התחומין והחוברות של מוקד העירוב, בתוך התוסף ובלי אינטרנט: דפדוף, הגדלה, הדפסה ושמירה של עמוד.</p></div></div>
       <div class="section-title">חוברות</div><div class="doc-grid">${books.map(docCardHTML).join('')}</div>
       <div class="section-title">תחום שבת לפי עיר</div>
-      ${tech.map(d => summaryHTML(d.summary, d.title)).join('')}
+      ${tech.map(d => warnHTML(d) + summaryHTML(d.summary, d.title)).join('')}
       <div class="doc-grid">${tech.map(docCardHTML).join('')}</div>
       <div class="section-title">בתי חולים</div>
       <div class="row-links">${HOSPITALS.map(h => `<button class="btn tonal" data-hosp="${h.id}">${ICON.hospital} ${esc(h.name)} · ${esc(h.city)}</button>`).join('')}</div>
@@ -673,7 +675,7 @@
     page = Math.max(R0, Math.min(R1, page || (V.range ? R0 : state.docPages[id]) || 1));
     V.doc = d; V.page = page; V.keepFocus = wasOpen;
     const PW = 2200, w = PW, h = Math.round(PW * d.dims[page - 1][1] / d.dims[page - 1][0]);
-    const side = `<h3>עמודים${V.range ? ' · ' + esc(V.range.title) : ''}</h3>
+    const side = `${warnHTML(d)}<h3>עמודים${V.range ? ' · ' + esc(V.range.title) : ''}</h3>
       <div class="row-links"><button class="btn" data-booklet="1">${ICON.book} חוברת רציפה</button>${V.range ? '<button class="btn text" data-doc-all="1">כל החוברת</button>' : ''}</div>
       <div class="thumbs">${Array.from({ length: R1 - R0 + 1 }, (_, i) => i + R0 - 1).map(i =>
       `<button class="thumb${i + 1 === page ? ' on' : ''}" data-doc-page="${i + 1}" title="עמוד ${i + 1}"><img src="${pageSrc(d, i + 1, true)}" alt="" loading="lazy"><span>${i + 1}</span></button>`).join('')}</div>
@@ -776,6 +778,7 @@
         <button class="btn text" data-bk-zoom="-1" title="הקטנה (-)">−</button><span class="bk-z">${Math.round(BK.zoom * 100)}%</span><button class="btn text" data-bk-zoom="1" title="הגדלה (+)">+</button>
       </div>
       <button class="btn text" data-bk-close="1" aria-label="סגירה">✕ חזרה</button></div>
+      ${warnHTML(d)}
       <div class="bk-pages ${BK.mode}" style="--bk-z:${BK.zoom}" tabindex="0">${rows()}</div>`;
     bk.hidden = false;
     const pages = bk.querySelector('.bk-pages'), inp = bk.querySelector('.bk-goto input');
@@ -1204,6 +1207,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.3.4', ["תחום שבת בית שמש: אזהרה מודגשת שהמאמר אינו מעודכן (נערך לפני כ-6 שנים), ושממתינים לחומר מעודכן ממוקד העירוב — יש לברר מולם."]],
     ['3.3.3', ["עמוד הכניסה ושורת ההודעה: הסמל של מוקד העירוב ליד החומר שלו.", "סמל התוסף: כתוב בו ״אין ארגון תומך״."]],
     ['3.3.2', ["עמוד הכניסה: עדיין אין ארגון שתומך בתוסף, ומקורות החומר."]],
     ['3.3.1', ["דיווח מתוך התוסף נושא שוב את מספר הגרסה הנכון (במקום 3.1.4), וחלון \"מה חדש\" מופיע שוב אחרי עדכון ומראה את כל השינויים מאז הגרסה הקודמת ([#45](https://github.com/Hadabadra/gvulot-eruv/issues/45))", "מספר הטלפון לדיווח הוסר גם מיומן השינויים שבתוך התוסף, עד שהשלוחה תיבדק ([#40](https://github.com/Hadabadra/gvulot-eruv/issues/40))"]],
@@ -1270,7 +1274,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.3.3');
+  const VERSION = pick('version', '3.3.4');
   // 3.3.1 (#45): חלון "מה חדש" (hb-final) מקבל את הגרסה ואת יומן השינויים מכאן — אותו מקור כמו אודות — ולא מעותק ישן ב-hb-final-data.js
   window.hbFinalData = () => Object.assign({}, window.HB_FINAL_DATA, {
     version: VERSION,

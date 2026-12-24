@@ -408,6 +408,10 @@ mark { background: var(--color-primary-container); color: var(--color-on-primary
 .doc-card .meta { padding: .6em .8em .75em; display: flex; flex-direction: column; gap: .2em; }
 .doc-card .meta strong { font-weight: 600; font-size: .92em; line-height: 1.35; }
 .doc-card .meta span { font-size: .78em; color: var(--color-on-surface-variant); }
+.doc-card .meta .doc-warn-tag { font-size: .78em; font-weight: 700; color: var(--color-error); }
+.doc-warn { margin: 0 0 .9em; padding: .8em 1em; border-radius: var(--radius-md); background: var(--color-error-container); color: var(--color-on-error-container); border-inline-start: .3em solid var(--color-error); line-height: 1.5; }
+.doc-warn b { font-weight: 700; }
+.booklet > .doc-warn { margin: .6em 1em; }
 .techum-sum { display: grid; gap: .45em; margin: 0 0 .9em; padding: .9em 1em; border-radius: var(--radius-md); background: var(--color-surface-container-low); }
 .techum-sum p { margin: 0 0 .2em; }
 .tz { display: flex; gap: .7em; align-items: baseline; }
