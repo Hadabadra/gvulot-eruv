@@ -154,7 +154,7 @@ window.HB_CREDIT_CFG={"name": "טהרת כהנים", "store": "https://otzaria.o
   }
 
   window.SITE = {
-    id: ID, title: 'טהרת כהנים', version: '3.3.3', lineZoom: 4, dataDate: 'כסליו תשפ"ז',
+    id: ID, title: 'טהרת כהנים', version: '3.3.4', lineZoom: 4, dataDate: 'כסליו תשפ"ז',
     store: 'https://otzaria.org/plugins/6af5c07506096e8fb9b1aaa1',   // דף התוסף בחנות (נוצר 12.11.2026, ממתין לאישור מנהל)
     splash: { img: 'web/img/242e0097f3.webp', text: 'התוסף והחומר מוגשים על ידי התאחדות טהרת הכהנים' },
     planPath: 'kohanim-docs/STATUS.md', forumUrl: '', fieldActionId: 'find-kohanim', email: EMAIL, contactUrl: 'https://hakohanim.org/',

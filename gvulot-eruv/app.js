@@ -561,7 +561,7 @@
       <p>מאמרי התחומין והחוברות של מוקד העירוב, בתוך התוסף ובלי אינטרנט: דפדוף, הגדלה, הדפסה ושמירה של עמוד.</p></div></div>
       <div class="section-title">חוברות</div><div class="doc-grid">${books.map(docCardHTML).join('')}</div>
       <div class="section-title">תחום שבת לפי עיר</div>
-      ${tech.map(d => summaryHTML(d.summary, d.title)).join('')}
+      ${tech.map(d => warnHTML(d) + summaryHTML(d.summary, d.title)).join('')}
       <div class="doc-grid">${tech.map(docCardHTML).join('')}</div>
       <div class="section-title">בתי חולים</div>
       <div class="row-links">${HOSPITALS.map(h => `<button class="btn tonal" data-hosp="${h.id}">${ICON.hospital} ${esc(h.name)} · ${esc(h.city)}</button>`).join('')}</div>
@@ -1272,7 +1272,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.3.3');
+  const VERSION = pick('version', '3.3.4');
   // 3.3.1 (#45): חלון "מה חדש" (hb-final) מקבל את הגרסה ואת יומן השינויים מכאן — אותו מקור כמו אודות — ולא מעותק ישן ב-hb-final-data.js
   window.hbFinalData = () => Object.assign({}, window.HB_FINAL_DATA, {
     version: VERSION,
