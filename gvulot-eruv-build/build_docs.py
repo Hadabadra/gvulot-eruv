@@ -32,8 +32,10 @@ SUMMARY = {
                              "near": "יד בנימין, חפץ חיים, חלק מגני טל", "eruv": "החלק הנוסף של גני טל", "far": "יסודות, בני ראם"},
 }
 
-# אזהרה מודגשת על חומר שאינו מעודכן (#56): מוצגת בכרטיס, בדף העיר, בצפייה ובחוברת
-WARN = {"techum-beit-shemesh": "החומר אינו מעודכן: מאמר התחומין של בית שמש נערך לפני כ-6 שנים, ומאז נוספו שכונות רבות והיו שינויים רבים. ממתינים לחומר מעודכן ממוקד העירוב — יש לברר מולם לפני שסומכים על המאמר."}
+# אזהרה מודגשת על חומר שאינו מעודכן: מוצגת בכרטיס, בדף העיר, בצפייה ובחוברת
+WARN = {}
+# חומר שהוסר (#56): נשארת רשומה עם הודעה בלבד, בלי קבצים. בנייה חוזרת לא מחזירה את המאמר גם אם ה-PDF נמצא ב-raw/docs
+REMOVED = {"techum-beit-shemesh": "מאמר התחומין של בית שמש הוסר מהתוסף: הוא נערך לפני כ-6 שנים ואינו מעודכן, ומאז נוספו שכונות רבות. לבירור תחום שבת בבית שמש יש לפנות אל מוקד העירוב בית שמש."}
 
 # חלקי חוברת לפי עיר: בדף העיר נפתח רק החלק שלה (עמודי PDF; חלק ב' של דרך התחומין מתחיל בשער בעמ' 79)
 PARTS = {"derech-ab": [
@@ -44,6 +46,12 @@ def main(out):
     src = os.path.join(os.path.dirname(__file__), "raw", "docs")
     res = []
     for did, fn, title, kind, cities, url in DOCS:
+        if did in REMOVED:
+            shutil.rmtree(os.path.join(out, "docs", did), ignore_errors=True)
+            for x in (did + ".pdf", did + ".pdf.js"):
+                if os.path.exists(os.path.join(out, "docs", x)): os.remove(os.path.join(out, "docs", x))
+            res.append({"id": did, "title": title, "kind": kind, "cities": cities, "pages": 0, "dims": [], "removed": True, "warn": REMOVED[did]})
+            continue
         pdf = os.path.join(src, fn)
         if not os.path.exists(pdf):
             print("חסר", pdf, file=sys.stderr); continue
