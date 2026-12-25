@@ -449,6 +449,12 @@ mark { background: var(--color-primary-container); color: var(--color-on-primary
   background: var(--color-inverse-surface); color: var(--color-on-inverse-surface); }
 .thumb.on { border-color: var(--color-primary); }
 .switch { display: inline-flex; align-items: center; gap: .5em; cursor: pointer; }
+/* G2 #51 — מתג גלולה (pill switch) לתיבות סימון; אותה צורה כמו .mu-sw במפה. צבעים מאסימוני הנושא בלבד. */
+.pill-sw, #ap-sw { appearance: none; -webkit-appearance: none; width: 2.2em; height: 1.25em; margin: 0; border-radius: var(--radius-pill); background: var(--color-outline-variant); position: relative; cursor: pointer; flex: none; transition: background .15s; }
+.pill-sw::after, #ap-sw::after { content: ''; position: absolute; top: .15em; inset-inline-start: .15em; width: .95em; height: .95em; border-radius: 50%; background: var(--color-surface); transition: inset-inline-start .15s; }
+.pill-sw:checked, #ap-sw:checked { background: var(--color-primary); }
+.pill-sw:checked::after, #ap-sw:checked::after { inset-inline-start: 1.1em; }
+.pill-sw:focus-visible, #ap-sw:focus-visible { outline: .125em solid var(--color-primary); outline-offset: .125em; }
 .rail-item .tag { font-size: .7em; padding: 0 .45em; border-radius: var(--radius-pill); background: var(--color-tertiary-container); color: var(--color-on-tertiary-container); }
 .rail-head + .rail-item, .rail-list .rail-head { margin-top: .6em; }
 .viewer.loading .stage::after { content: "טוען את העמוד…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-on-surface-variant); }
@@ -562,7 +568,7 @@ body.offline [data-url^="http"], body.offline .ext-only { display: none !importa
 .chooser-opts svg { width: 2.4em; height: 2.4em; }
 .chooser-opts b { font-size: 1.1em; }
 .chooser-opts span { font-size: .85em; color: var(--color-on-surface-variant); }
-.chooser-rem { font-size: .85em; }
+.chooser-rem { font-size: .85em; display: inline-flex; align-items: center; gap: .5em; }
 @media (max-width: 560px) { .chooser-opts { grid-template-columns: 1fr; } }
 
 .hb-splash { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6em; background: var(--color-surface); color: var(--color-on-surface); transition: opacity .35s; cursor: pointer; }
