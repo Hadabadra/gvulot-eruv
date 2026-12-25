@@ -214,7 +214,7 @@
       const on = !state.q.trim() && state.view === 'city' && state.city === c;
       return `<button class="rail-item${on ? ' on' : ''}" data-city="${esc(c)}">
         ${state.favs.includes(c) ? `<span class="star">${ICON.starFill}</span>` : ''}
-        <span class="name">${esc(c)}</span>${docsOfCity(c).length ? `<span class="tag" title="${esc(T.docTagTitle)}">${esc(T.docTag)}</span>` : ''}<span class="badge">${n.maps.length || ''}</span></button>`;
+        <span class="name">${esc(c)}</span>${docsOfCity(c).some(d => !d.removed) ? `<span class="tag" title="${esc(T.docTagTitle)}">${esc(T.docTag)}</span>` : ''}<span class="badge">${n.maps.length || ''}</span></button>`;
     };
     const cs = [...new Map(X.abroad.map(a => [a.c, a.ch])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'he'));
     let title, count, html;
@@ -345,7 +345,7 @@
     return `<div class="wrap">
       <div class="hero"><div class="grow"><h2>תוצאות עבור "${esc(qh)}"</h2>
       <p>${cities.length} ערים · ${maps.length} מפות · ${areas.length} ${esc(T.areaCount)}${docs.length ? ' · ' + docs.length + ' חוברות' : ''}${abroad.length ? ' · ' + abroad.length + ' בחו"ל' : ''}</p></div></div>
-      ${docs.length ? `<div class="section-title">${esc(T.docsTitle)}</div><div class="doc-grid">${docs.map(docCardHTML).join('')}</div>` : ''}
+      ${docs.length ? `<div class="section-title">${esc(T.docsTitle)}</div>${docs.filter(d => d.removed).map(warnHTML).join('')}<div class="doc-grid">${docs.map(docCardHTML).join('')}</div>` : ''}
       ${cities.length ? `<div class="section-title">ערים</div><div class="city-grid">${cities.map(c => {
         const n = byCity.get(c);
         return `<button class="city-card" data-city="${esc(c)}">${n.maps[0] ? `<div class="city-thumb" style="background-image:url('${esc(srcOf(n.maps[0], true))}')"></div>` : ''}
@@ -376,6 +376,7 @@
   const warnHTML = d => d.warn ? `<p class="doc-warn" role="note">${ICON.book}<strong>${esc(d.warn)}</strong></p>` : '';
   const partOf = (d, c) => c && d.parts ? d.parts.find(p => p.cities.includes(c)) : null;
   function docCardHTML(d, c) {
+    if (d.removed) return '';   // הוסר (#56): מוצגת רק ההודעה (warnHTML)
     const last = state.docPages[d.id], pt = partOf(d, typeof c === 'string' ? c : null);
     return `<button class="doc-card" data-doc="${d.id}"${pt ? ` data-from="${pt.from}" data-to="${pt.to}" data-part="${esc(pt.title)}"` : ''}>
       <img src="${esc(pageSrc(d, 1, true))}" alt="" loading="lazy">
@@ -393,8 +394,8 @@
     if (!ds.length) return `<div class="techum-empty">${ICON.book}<div>${T.techumEmptyHTML} <button class="chip" data-phone="${esc(D.source.phone)}">${ICON.phone}${esc(D.source.phone)}</button></div></div>`;
     return `<div class="section-title">${esc(T.techumTitle)}</div>
       ${ds.map(warnHTML).join('')}${ds.map(d => summaryHTML(d.summary)).join('')}
-      <div class="doc-grid">${ds.map(d => docCardHTML(d, c)).join('')}</div>
-      <p class="fine">${esc(T.techumFine)}</p>`;
+      ${ds.every(d => d.removed) ? '' : `<div class="doc-grid">${ds.map(d => docCardHTML(d, c)).join('')}</div>
+      <p class="fine">${esc(T.techumFine)}</p>`}`;
   }
   // בתי חולים. כל טלפון ושם כאן מועתק מעמוד רשמי של בית החולים (src), ונבדק ב-22.10.2026.
   // אין להוסיף מספר שלא הופיע במקור רשמי. eruv/techum — רק מה שכתוב במקור; בלי מקור לתחום מוצגת הפנייה למוקד.
@@ -665,7 +666,7 @@
 
   // דפי חוברת במציג: דפדוף, תמונות ממוזערות בצד, זכירת העמוד האחרון
   function openDoc(id, page, range) {
-    const d = docById.get(id); if (!d) return;
+    const d = docById.get(id); if (!d || d.removed) return;
     const wasOpen = V.doc && V.doc.id === id && !$('#viewer').hidden;
     if (range !== undefined) V.range = range; else if (!wasOpen) V.range = null;
     const R0 = V.range ? V.range.from : 1, R1 = V.range ? V.range.to : d.pages;
@@ -753,7 +754,7 @@
   // 3.0: חוברת נוחה כמו בצופה של ברכת המזון — גלילה רציפה או שני עמודים זה לצד זה (מימין לשמאל), זום, מעבר לעמוד ומקלדת
   const BK = (() => { try { return Object.assign({ mode: 'scroll', zoom: 1 }, JSON.parse(localStorage.getItem('bkView') || '{}')); } catch (e) { return { mode: 'scroll', zoom: 1 }; } })();
   function openBooklet(d, range, at) {
-    if (typeof d === 'string') d = docById.get(d); if (!d) return;
+    if (typeof d === 'string') d = docById.get(d); if (!d || d.removed) return;
     const R0 = range ? range.from : 1, R1 = range ? range.to : d.pages;
     state.docPages[d.id] = at || state.docPages[d.id] || R0;
     let bk = $('#booklet');
@@ -1205,6 +1206,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.3.5', ["תחום שבת בית שמש: המאמר שאינו מעודכן הוסר, ובמקומו הודעה שמפנה אל מוקד העירוב בית שמש ([#56](https://github.com/Hadabadra/gvulot-eruv/issues/56))."]],
     ['3.3.4', ["תחום שבת בית שמש: הודעה מודגשת שהמאמר אינו מעודכן (נערך לפני כ-6 שנים), ושיש לברר מול מוקד העירוב עד שיגיע חומר מעודכן ([#56](https://github.com/Hadabadra/gvulot-eruv/issues/56))."]],
     ['3.3.3', ["עמוד הכניסה ושורת ההודעה: הסמל של מוקד העירוב ליד החומר שלו.", "סמל התוסף: כתוב בו ״אין ארגון תומך״."]],
     ['3.3.2', ["עמוד הכניסה: עדיין אין ארגון שתומך בתוסף, ומקורות החומר."]],
@@ -1272,7 +1274,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.3.4');
+  const VERSION = pick('version', '3.3.5');
   // 3.3.1 (#45): חלון "מה חדש" (hb-final) מקבל את הגרסה ואת יומן השינויים מכאן — אותו מקור כמו אודות — ולא מעותק ישן ב-hb-final-data.js
   window.hbFinalData = () => Object.assign({}, window.HB_FINAL_DATA, {
     version: VERSION,
