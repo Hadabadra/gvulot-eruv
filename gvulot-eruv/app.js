@@ -1205,6 +1205,7 @@
     return L && L.resp ? `<h2>לבירורים (לפי המפה)</h2><p>${esc(L.resp)}</p>` : `<p>האחראים המלאים של ${esc(m.city)} — בתוסף, בדף העיר.</p>`;
   };
   const CHANGELOG = S.changelog ? S.changelog : [
+    ['3.4.1', ["אין שינוי בגבולות עירוב: גרסה משותפת עם טהרת כהנים."]],
     ['3.4.0', ["ממשק באנגלית ובורר שפה (לפי אוצריא / עברית / אנגלית)."]],
     ['3.3.5', ["הגדרות: מתגי גלולה במקום תיבות סימון — במסך הבחירה, באודות ובשורת ההמלצות ([#51](https://github.com/Hadabadra/gvulot-eruv/issues/51))."]],
     ['3.3.4', ["תחום שבת בית שמש: הודעה מודגשת שהמאמר אינו מעודכן (נערך לפני כ-6 שנים), ושיש לברר מול מוקד העירוב עד שיגיע חומר מעודכן ([#56](https://github.com/Hadabadra/gvulot-eruv/issues/56))."]],
@@ -1274,7 +1275,7 @@
     if (r.success) { $('#fbText').value = ''; toast(r.data === 'queued' ? 'התגובה תישלח כשיהיה חיבור' : 'התגובה נשלחה, תודה!'); }
     else toast('השליחה זמינה בתוך אוצריא');
   }
-  const VERSION = pick('version', '3.4.0');
+  const VERSION = pick('version', '3.4.1');
   // 3.3.1 (#45): חלון "מה חדש" (hb-final) מקבל את הגרסה ואת יומן השינויים מכאן — אותו מקור כמו אודות — ולא מעותק ישן ב-hb-final-data.js
   window.hbFinalData = () => Object.assign({}, window.HB_FINAL_DATA, {
     version: VERSION,

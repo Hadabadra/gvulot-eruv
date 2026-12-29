@@ -154,7 +154,7 @@ window.HB_CREDIT_CFG={"name": "טהרת כהנים", "store": "https://otzaria.o
   }
 
   window.SITE = {
-    id: ID, title: 'טהרת כהנים', version: '3.4.0', lineZoom: 4, dataDate: 'כסליו תשפ"ז',
+    id: ID, title: 'טהרת כהנים', version: '3.4.1', lineZoom: 4, dataDate: 'כסליו תשפ"ז',
     store: 'https://otzaria.org/plugins/6af5c07506096e8fb9b1aaa1',   // דף התוסף בחנות (נוצר 12.11.2026, ממתין לאישור מנהל)
     splash: { img: 'web/img/242e0097f3.webp', text: 'פיתוח: Hadabadra<br>התוסף והחומר מוגשים על ידי התאחדות טהרת הכהנים' },
     planPath: 'kohanim-docs/STATUS.md', forumUrl: '', fieldActionId: 'find-kohanim', email: EMAIL, contactUrl: 'https://hakohanim.org/',
@@ -202,7 +202,8 @@ window.HB_CREDIT_CFG={"name": "טהרת כהנים", "store": "https://otzaria.o
       'לוח טיסות בזמן אמת — כרגע הלוח הקבוע; זמן אמת רק באתר flights.hakohanim.org',
       'עדכון אוטומטי של האזורים והלוח מהאתרים של ההתאחדות (כמו העדכון השבועי בגבולות עירוב)',
       'קישור כל עיר לעמודים הרלוונטיים בתוך המדריך לכהנים'],
-    changelog: [['3.4.0', ["ממשק באנגלית ובורר שפה (לפי אוצריא / עברית / אנגלית)."]],
+    changelog: [['3.4.1', ["הורחב התרגום לאנגלית בממשק."]],
+    ['3.4.0', ["ממשק באנגלית ובורר שפה (לפי אוצריא / עברית / אנגלית)."]],
     ['3.3.5', ["בעמוד הכניסה מצוין שם המפתח: Hadabadra ([#50](https://github.com/Hadabadra/gvulot-eruv/issues/50)).", "הגדרות: מתגי גלולה במקום תיבות סימון — במסך הבחירה, באודות ובשורת ההמלצות ([#51](https://github.com/Hadabadra/gvulot-eruv/issues/51))."]],
     ['3.3.4', ["אין שינוי בטהרת כהנים: גרסה משותפת עם גבולות עירוב."]],
     ['3.3.3', ["סמל התוסף: הסמל של התאחדות טהרת הכהנים."]],
@@ -240,4 +241,240 @@ window.HB_CREDIT_CFG={"name": "טהרת כהנים", "store": "https://otzaria.o
         <div class="level"><span class="dot">4</span><div><b>ניווט שעוקף אזורים</b>כרגע רק באתר gps.hakohanim.org.</div></div>
       </div><p>הנתונים נאספו ב-${ctx.esc(D.built)}.</p>`
   };
+
+  // ── ממשק באנגלית (טהרת כהנים) ────────────────────────────────────────────
+  // אותה שיטה כמו בממשק המשותף (i18n.js): מילון החלפת טקסט מדויק + MutationObserver
+  // אחרי כל ציור, ובחירת שפה לפי אוצריא / עברית / English (הבורר ב-i18n.js).
+  // site.js נטען לפני i18n.js, ולכן המילון נכנס ל-MapUI.EN וה-i18n המשותף ממזג אותו.
+  // תוכן — כותרות חוברות, טקסטים הלכתיים, מקורות, שמות חיבורים ויומן השינויים — נשאר בעברית.
+  // כאן רק מחרוזות ממשק של טהרת כהנים (מסכים, כותרות, כפתורים, מונים, הודעות).
+  const DAY_EN = { 'ראשון': 'Sunday', 'שני': 'Monday', 'שלישי': 'Tuesday', 'רביעי': 'Wednesday', 'חמישי': 'Thursday', 'שישי': 'Friday', 'שבת': 'Shabbat' };
+  const LEVEL_EN = { 'א': 'A', 'ב': 'B', 'ג': 'C' };
+  const EN = {
+    // ── שם, כותרת, הודעת הפתיח ──
+    'טהרת כהנים': 'Taharat Kohanim',
+    'טהרת כהנים — מידע מעודכן לחודש כסליו תשפ"ז': 'Taharat Kohanim — updated for Kislev 5787',
+    'המידע להתמצאות בלבד ואינו פסק הלכה. המצב בשטח משתנה — בכל ספק יש לשאול רב או להתקשר לקו המידע.':
+      'For orientation only; this is not a halachic ruling. Conditions change — when in doubt, ask a rabbi or call the information line.',
+    'קו המידע לכהנים · 08-313-2020': 'Kohanim information line · 08-313-2020',
+    'המידע להתמצאות בלבד ואינו פסק הלכה. בכל ספק — קו המידע של ההתאחדות או רב.': 'For orientation only; not a halachic ruling. When in doubt — the Union information line or a rabbi.',
+    'פיתוח: Hadabadra': 'Developed by Hadabadra',
+    'התוסף והחומר מוגשים על ידי התאחדות טהרת הכהנים': 'The plugin and material are presented by the Union for Taharat HaKohanim',
+    // ── סרגל עליון וחיפוש ──
+    'חוברות, עלונים ומצגות': 'Booklets, bulletins and presentations',
+    'יש חוברת או מצגת לעיר זו': 'This city has a booklet or presentation',
+    'עיר, רחוב, אתר, בית חולים או חוברת': 'City, street, site, hospital or booklet',
+    'אפשר לחפש עיר, רחוב, אתר, בית חולים או חוברת. למקום שאינו במאגר: קו המידע של התאחדות טהרת הכהנים, 08-3132020.':
+      'You can search a city, street, site, hospital or booklet. For a place not in the database: the Union information line, 08-3132020.',
+    'הוספת מפה משלי': 'Add my own map',
+    'קו המידע': 'Information line',
+    'מידע': 'Information',
+    // ── דף הבית ──
+    'מפת האזורים': 'Areas map',
+    'המדריך והמידע העיקרי': 'The guide and main information',
+    'כל החוברות, העלונים והמצגות': 'All booklets, bulletins and presentations',
+    'ערים ואתרים': 'Cities and sites',
+    'נקודות הפצה': 'Distribution points',
+    'מפות לכהנים': 'Kohanim maps',
+    'אזורים ונקודות הפצה': 'areas and distribution points',
+    'אזורים ונקודות': 'Areas and points',
+    'אזורים': 'Areas',
+    'חוברות ומצגות': 'Booklets and presentations',
+    'חוברות ומצגות לעיר': 'Booklets and presentations for the city',
+    'חוברות התאחדות טהרת הכהנים. אינן פסק הלכה — בכל ספק יש לשאול רב או להתקשר לקו המידע.':
+      'Booklets of the Union for Taharat HaKohanim. They are not halachic rulings — when in doubt, ask a rabbi or call the information line.',
+    'אין חוברת מיוחדת לעיר זו. המדריך הכללי — בכפתור "חוברות". לשאלות: קו המידע של ההתאחדות':
+      'There is no special booklet for this city. The general guide is in the "Booklets" button. Questions: the Union information line',
+    'אין מפה לעיר זו במאגר': 'No map for this city in the database',
+    'אין מידע במאגר בקרבת המיקום': 'No information in the database near this location',
+    'אזורים אסורים לכהנים': 'Areas forbidden to kohanim',
+    'אזורים אסורים לכהנים (מתוכנת הניווט של ההתאחדות)': 'Areas forbidden to kohanim (Union navigation app)',
+    'נקודות להשגת המדריך לכהנים והמפות': 'Points for getting the kohanim guide and the maps',
+    'רמה א': 'Level A', 'רמה ב': 'Level B', 'רמה ג': 'Level C',
+    'כולו': 'whole',
+    'אזור': 'Area',
+    'אזור אסור לכהנים': 'Area forbidden to kohanim',
+    'שטח A': 'Area A',
+    'שטחי A (מתוכנת הניווט)': 'Area A (navigation app)',
+    'אזורים אסורים — רמה א': 'Forbidden areas — level A',
+    'אזורים אסורים — רמה ב': 'Forbidden areas — level B',
+    'אזורים אסורים — רמה ג': 'Forbidden areas — level C',
+    'לא נמצא אזור אסור במאגר בנקודה זו (המאגר אינו מלא — בכל ספק לשאול).':
+      'No forbidden area found in the database at this point (the database is incomplete — when in doubt, ask).',
+    'מיקומי הערים בקירוב. האזורים האסורים — מתוך תוכנת הניווט של התאחדות טהרת הכהנים (רמה א אדום, ב כתום, ג חום; שטחי A אפור). המאגר אינו מלא והמצב בשטח משתנה — אין לסמוך עליו להלכה; בכל ספק לשאול. המפות עצמן — בלשונית "רשימה".':
+      'City locations are approximate. The forbidden areas come from the Union navigation app (level A red, B orange, C brown; Area A gray). The database is incomplete and conditions change — do not rely on it for halacha; when in doubt, ask. The maps themselves are in the "List" tab.',
+    'להתמצאות בלבד ואינו פסק הלכה.': 'For orientation only; not a halachic ruling.',
+    'להתמצאות בלבד ואינו פסק הלכה — בכל ספק לשאול רב או את קו המידע 08-3132020.': 'For orientation only; not a halachic ruling — when in doubt, ask a rabbi or call the information line 08-3132020.',
+    // ── חוברות, עלונים ומצגות ──
+    'כל החוברות של התאחדות טהרת הכהנים בתוך התוסף ובלי אינטרנט: דפדוף, הגדלה, הדפסה ושמירה של עמוד. (התמונות דחוסות כדי שהכל ייכנס לתוסף.)':
+      'All the booklets of the Union for Taharat HaKohanim, inside the plugin and with no internet: paging, zoom, print and save a page. (The images are compressed so everything fits in the plugin.)',
+    'מדריכים ומידע': 'Guides and information',
+    'מפות, הדרכות ומצגות הדרכה': 'Maps, tours and training presentations',
+    'מראות כהונה — חוברות הלכתיות': 'Marot Kehuna — halachic booklets',
+    'אמור ואמרת — עלונים הלכתיים': 'Emor VeAmarta — halachic bulletins',
+    'מצגות הלכתיות': 'Halachic presentations',
+    'סרטוני הדרכה והלכה (Google Drive — כשיש אינטרנט)': 'Instruction and halacha videos (Google Drive — with internet)',
+    'קבצים נוספים': 'More files',
+    'אתרים ויישומים של ההתאחדות': 'Union websites and apps',
+    'אתר המדריך לכהנים': 'Kohanim guide website',
+    'ניווט לכהנים — באתר (מסלול שעוקף אזורים אסורים)': 'Kohanim navigation — website (route that avoids forbidden areas)',
+    'ניווט לכהנים — אפליקציה לאנדרואיד': 'Kohanim navigation — Android app',
+    'מידע טיסות לכהנים — זמן אמת': 'Kohanim flight information — real time',
+    'כל החומרים בתיקיית Google Drive של ההתאחדות': 'All the material in the Union Google Drive folder',
+    'קישורים וסרטונים': 'Links and videos',
+    'הסרטונים (כ-1.2GB) גדולים מדי לתוסף, ולכן הם קישורים לתיקיית ההתאחדות ב-Google Drive — נפתחים בדפדפן כשיש אינטרנט.':
+      'The videos (about 1.2GB) are too big for the plugin, so they are links to the Union Google Drive folder — they open in a browser when there is internet.',
+    // ── טיסות ──
+    'טיסות': 'Flights',
+    'טיסות — נחיתות טמאות בנתב"ג טרמינל 3': 'Flights — tumah landings at Ben Gurion, Terminal 3',
+    'אדום: 20 הדקות הראשונות מהנחיתה · כתום: השעה שאחריהן': 'Red: the first 20 minutes after landing · orange: the hour after',
+    'לפי הלוח הקבוע נוחתות בשעה שאחרי הנחיתה שלכם:': 'On the fixed board these land in the hour after your landing:',
+    'לפי הלוח הקבוע נוחתות בשלוש השעות שלפני ההמראה:': 'On the fixed board these land in the three hours before your departure:',
+    'לפי אתר הטיסות: מומלץ להזדרז לצאת מהטרמינל ולבדוק שוב.': 'According to the flight site: it is best to leave the terminal quickly and check again.',
+    'לפי אתר הטיסות יש הוראות מתאימות (המתנה מחוץ לטרמינל או בחדר טיפול בחיות) — לבדוק באתר או בקו המידע.': 'According to the flight site there are specific instructions (waiting outside the terminal or in the animal-care room) — check the site or the information line.',
+    'הלוח משוער ועלול להשתנות; בכל ספק — לשאול רב או להתקשר': 'The board is approximate and may change; when in doubt, ask a rabbi or call',
+    'בדיקה בזמן אמת': 'Real-time check',
+    'בדיקת טיסה שלי': 'My flight check',
+    'נוחתים בנתב"ג בשעה': 'Landing at Ben Gurion at',
+    'ממריאים מנתב"ג בשעה': 'Departing from Ben Gurion at',
+    'אין נחיתות טומאות בלוח הקבוע ליום זה.': 'No tumah landings on the fixed board for this day.',
+    'מקור: flights.hakohanim.org — התאחדות טהרת הכהנים (הנתונים שם מ-aviationstack). שכבת המידע לכהנים מבוססת על כללים של המערכת ואינה פסק הלכה. בכל ספק יש להיוועץ ברב.':
+      'Source: flights.hakohanim.org — the Union for Taharat HaKohanim (their data comes from aviationstack). The kohanim information layer is based on the system rules and is not a halachic ruling. When in doubt, ask a rabbi.',
+    'אדום — הדקות הראשונות מהנחיתה · כתום: השעה שאחריהן': 'Red: the first minutes after landing · orange: the hour after',
+    'טיסות — ימי השבוע': 'Flights — weekdays',
+    // ── בתי חולים ──
+    'בתי חולים': 'Hospitals',
+    'בתי חולים ומרכזים רפואיים': 'Hospitals and medical centers',
+    'חוברת המרכזים הרפואיים והלכות פיקוח נפש, מפות לכהנים של בתי החולים, ורב בית החולים — רק ממקורות רשמיים.':
+      'The medical centers and pikuach nefesh booklet, kohanim maps of the hospitals, and the hospital rabbi — from official sources only.',
+    'מפות בתי חולים לכהנים': 'Hospital maps for kohanim',
+    'רב בית החולים ושירותי הדת': 'Hospital rabbi and religious services',
+    'מספרי רבני בתי החולים מעמודי שירותי הדת הרשמיים (כמו בתוסף גבולות עירוב). שאלות טהרה לכהנים — קו המידע של ההתאחדות':
+      'The hospital rabbi numbers come from the official religious-services pages (as in the Eruv Borders plugin). Tahara questions for kohanim — the Union information line',
+    'לא נמצאו טלפונים ממקור רשמי של בית החולים.': 'No phone numbers were found in an official source of the hospital.',
+    'מקור הטלפונים:': 'Source of the phone numbers:',
+    'התוסף אינו פוסק הלכה. לשאלות טהרה: קו המידע של התאחדות טהרת הכהנים': 'The plugin does not rule on halacha. For tahara questions: the Union for Taharat HaKohanim information line',
+    // ── אודות ומידע הלכתי ──
+    'החומר בתוך התוסף': 'The material inside the plugin',
+    'אזורים על המפה': 'Areas on the map',
+    'ניווט שעוקף אזורים': 'Navigation that avoids areas',
+    'ללימוד: מקורות בספריית אוצריא': 'For study: sources in the Otzaria library',
+    'המדריך לכהנים — התאחדות טהרת הכהנים': 'Kohanim Guide — Union for Taharat HaKohanim',
+    'אסף הרופא (שמיר)': 'Assaf HaRofeh (Shamir)',
+    'שערי צדק': 'Shaare Zedek', 'הדסה עין כרם': 'Hadassah Ein Kerem', 'מעיני הישועה': "Ma'ayanei HaYeshua", 'לניאדו': 'Laniado',
+    'בילינסון (רבין)': 'Beilinson (Rabin)', 'שניידר': 'Schneider', 'איכילוב': 'Ichilov', 'הדסה הר הצופים': 'Hadassah Mount Scopus',
+    'פתיחת גבולות עירוב': 'Open Eruv Borders',
+    'גלילה': 'Scroll', 'שני עמודים': 'Two pages', 'חזרה': 'Back', 'מעבר לעמוד': 'Go to page',
+    'הקודם (PageUp)': 'Previous (PageUp)', 'הבא (PageDown)': 'Next (PageDown)',
+    'החוברת כולה': 'The whole booklet', 'שמירה': 'Save',
+    '© כל הזכויות שמורות — טהרת כהנים, תוסף לאוצריא מאת Hadabadra (חד בדרא).': '© All rights reserved — Taharat Kohanim, an Otzaria plugin by Hadabadra (Chad Bedera).',
+    'מעבר לממשק האתר': 'Go to the website interface',
+    'מסך בחירה בכניסה הבאה': 'Show the choice screen next time',
+    // ── ערים (תוויות מקום של המאגר) ──
+    'ירושלים': 'Jerusalem', 'טבריה': 'Tiberias', 'צפת': 'Tzfat', 'מירון': 'Meron', 'חיפה': 'Haifa', 'תל אביב': 'Tel Aviv',
+    'רמת גן': 'Ramat Gan', 'באר יעקב': "Be'er Ya'akov", 'באר שבע': "Be'er Sheva", 'עכו': 'Akko', 'אומן (אוקראינה)': 'Uman (Ukraine)',
+    'אופקים': 'Ofakim', 'אכזיב': 'Achziv', 'אלעד': 'Elad', 'ארבל': 'Arbel', 'אשדוד': 'Ashdod', 'אשקלון': 'Ashkelon',
+    'בין גזית לעפולה': 'Between Gazit and Afula', 'בין יקנעם להזורע': 'Between Yokneam and HaZorea', 'בית לחם': 'Beit Lehem',
+    'בית שמש': 'Beit Shemesh', 'ביתר A': 'Beitar A', 'ביתר B': 'Beitar B', 'בני ברק': 'Bnei Brak', 'ברעם': 'Baram',
+    'גבעת זאב': "Giv'at Ze'ev", 'גבעתיים': "Giv'atayim", 'גוש חלב': 'Gush Halav', 'דימונה': 'Dimona', 'דפנה': 'Dafna',
+    'הר יונה': 'Har Yona', 'הרצליה': 'Herzliya', 'זכרון יעקב': "Zichron Ya'akov", 'חברון': 'Hebron', 'חדרה': 'Hadera',
+    'חצור': 'Hatzor', 'טירת הכרמל': 'Tirat Carmel', 'יגור': 'Yagur', 'יער ביריה': 'Biriya Forest', 'כביש 5': 'Road 5',
+    'כביש 65': 'Road 65', 'כביש 70': 'Road 70', 'כביש 90': 'Road 90', 'כבישים בין-עירוניים': 'Intercity roads',
+    'כבישים ושטחים פתוחים': 'Roads and open areas', 'כפר סבא': 'Kfar Saba', 'כרמיאל': "Karmi'el", 'לוד': 'Lod',
+    'ליד צומת ישע': 'Near Yishai junction', 'מודיעין עילית': "Modi'in Illit", 'מזכרת בתיה': 'Mazkeret Batya', 'מטולה': 'Metula',
+    'נחל השופט': 'Nahal HaShofet', 'נחשונים': 'Nachshonim', 'נתיבות': 'Netivot', 'נתניה': 'Netanya', 'עוספיא': 'Isfiya',
+    'עילבון': 'Eilabun', 'עמוקה': 'Amuka', 'עמנואל': 'Emmanuel', 'עמק הירדן': 'Jordan Valley', 'עפולה': 'Afula', 'ערד': 'Arad',
+    'פרדס חנה': 'Pardes Hanna', 'פרוד': 'Parod', 'פתח תקוה': 'Petah Tikva', 'פתח תקווה': 'Petah Tikva', 'ציפורי': 'Tzippori',
+    'קדש': 'Kedesh', 'קרית ארבע': 'Kiryat Arba', 'קרית גת': 'Kiryat Gat', 'קרית יערים': "Kiryat Ye'arim",
+    'קרית מלאכי': 'Kiryat Malachi', 'קרית שמונה': 'Kiryat Shmona', 'ראש העין': "Rosh Ha'Ayin", 'ראש פינה': 'Rosh Pina',
+    'רחובות': 'Rehovot', 'רכסים': 'Rechasim', 'רמות נפתלי': 'Ramot Naftali', 'רמלה': 'Ramla', 'רמת השרון': 'Ramat HaSharon',
+    'שדה נחמיה': 'Sde Nehemia', 'שילה': 'Shilo', 'שפיים': 'Shefayim', 'תל ציון': 'Tel Zion', 'תל רגב': 'Tel Regev', 'תפרח': 'Tifrach',
+    'לפי הלוח הקבוע לא נמצאה נחיתה של טיסה טמאה בשעה שאחרי הנחיתה שלכם. הלוח משוער — ביום הטיסה יש לבדוק שוב באתר או בקו המידע.':
+      'On the fixed board no tumah flight was found landing in the hour after your landing. The board is approximate — on the day of the flight, check again on the site or the information line.',
+    'לפי הלוח הקבוע לא נמצאה נחיתה של טיסה טמאה בשלוש השעות שלפני ההמראה. הלוח משוער — ביום הטיסה יש לבדוק שוב באתר או בקו המידע.':
+      'On the fixed board no tumah flight was found landing in the three hours before your departure. The board is approximate — on the day of the flight, check again on the site or the information line.'
+  };
+  Object.assign(EN, Object.fromEntries(Object.entries(DAY_EN).map(([k, v]) => [k, v])));
+  Object.assign(EN, Object.fromEntries(Object.entries(DAY_EN).map(([k, v]) => ['יום ' + k, v])));
+  // מחרוזות עם מספרים, שמות משתנים או שבירת שורה — לא מתאימות להחלפה מדויקת
+  const EN_P = [
+    [/^(\d+) מפות, (\d+) חוברות ומצגות, (\d+) אזורים אסורים על המפה ולוח טיסות — מאת התאחדות טהרת הכהנים, באישורם, בלי צורך באינטרנט\.$/,
+      '$1 maps, $2 booklets and presentations, $3 forbidden areas on the map and a flights board — from the Union for Taharat HaKohanim, with their approval, with no internet needed.'],
+    [/^בעוד (\d+) ערים יש נקודות להשגת המדריך והמפות — בחיפוש או ברשימת הערים בצד\.$/, 'In $1 more cities there are points for getting the guide and the maps — in search or in the city list at the side.'],
+    [/^(\d+) מפות לכהנים · (\d+) אזורים ונקודות הפצה$/, '$1 kohanim maps · $2 areas and distribution points'],
+    [/^בדיקת טיסה שלי — יום (.+)$/, (m, d) => 'My flight check — ' + (DAY_EN[d] || d)],
+    [/^לוח הטומאה — יום (.+) \((\d+) נחיתות\)$/, (m, d, n) => 'Tumah board — ' + (DAY_EN[d] || d) + ' (' + n + ' landings)'],
+    [/^הלוח הקבוע לפי ימי השבוע, מתוך אתר הטיסות של התאחדות טהרת הכהנים \(נאסף (.+)\)\. משוער בלבד: איחורים והקדמות מופיעים רק באתר עצמו, בזמן אמת\.$/,
+      'The fixed board by weekday, from the Union flight site (collected $1). Approximate only: delays and early arrivals show only on the site itself, in real time.'],
+    [/^אדום — (\d+) הדקות הראשונות מהנחיתה; כתום — השעה שאחריהן\. הצבעים להתמצאות בלבד, למי שמגיע לטרמינל או לתחנת הרכבת \(כמו באתר\)\./, 'Red — the first $1 minutes after landing; orange — the hour after. The colors are for orientation only, for anyone reaching the terminal or the train station (as on the website).'],
+    [/^מ-([A-Z]{3})$/, 'from $1'],
+    [/^עודכן (\d{4}-\d{2}-\d{2})\.$/, 'Updated $1.'],
+    [/^התאחדות טהרת הכהנים, באישורם\. ([\s\S]+?)\s+עודכן (\d{4}-\d{2}-\d{2})\.$/, (m, note, d) => 'Union for Taharat HaKohanim, with their approval. ' + (EN[note.trim()] || note.trim()) + '\n      Updated ' + d + '.'],
+    [/^יום (.+)$/, (m, d) => 'Day ' + (DAY_EN[d] || d)],
+    [/^רמה ([אבג])$/, (m, l) => 'Level ' + (LEVEL_EN[l] || l)],
+    [/^אזור אסור לכהנים — (רמה [אבג]) ·/, (m, l) => 'Area forbidden to kohanim — ' + (EN[l] || l) + ' ·'],
+    [/^שטחי A \(מתוכנת הניווט\)$/, 'Area A (navigation app)'],
+    [/^(\d+) אזורים$/, '$1 areas'],
+    [/^עותק של (\d+) עמודים מ-(.+?) בתוך התוסף \(נאסף (.+)\)\.$/, (m, n, from, d) => 'A copy of ' + (n === '1' ? 'one page' : n + ' pages') + ' from ' + from + ' inside the plugin (collected ' + d + ').'],
+    [/^עותק של עמוד אחד מ-(.+?) בתוך התוסף \(נאסף (.+)\)\.$/, 'A copy of one page from $1 inside the plugin (collected $2).'],
+    // "בית חולים · עיר" — מתרגם רק כאשר שני החלקים במילון (תוויות של המאגר)
+    [/^(.+?) · (.+)$/, (m, a, b) => (EN[a] && EN[b]) ? EN[a] + ' · ' + EN[b] : m]
+  ];
+  // תוצאת "בדיקת טיסה שלי" כשנמצאה טיסה: רשימת הטיסות והמשפטים שאחריה הם צומת טקסט אחד
+  EN_P.push([/^([\s\S]*?\) ב-\d\d:\d\d)\.\s+(לפי אתר הטיסות[^\n]*)\s+(הלוח משוער ועלול להשתנות; בכל ספק — לשאול רב או להתקשר)$/,
+    (m, list, rec, board) => list.replace(/\) ב-(\d\d:\d\d)/g, ') at $1') + '. ' + (EN[rec.trim()] || rec.trim()) + ' ' + EN[board]]);
+  // כפתורי מציג החוברות (סמל + מילה) ושורות ההסבר הקצרות באודות
+  EN_P.push(
+    [/^([▤▥✕]) (גלילה|שני עמודים|חזרה)$/, (m, icon, w) => icon + ' ' + EN[w]],
+    [/^(\d+) חוברות ומצגות ו-(\d+) מפות; הסרטונים — קישורים בלבד \(גדולים מדי\)\.$/, '$1 booklets and presentations and $2 maps; the videos are links only (too big).'],
+    [/^(\d+) מצולעים מתוכנת הניווט, ובדיקת כתובת\.$/, '$1 polygons from the navigation app, and an address check.'],
+    [/^לוח קבוע ובדיקת שעה; זמן אמת — באתר ההתאחדות\.$/, 'A fixed board and a time check; real time — on the Union website.'],
+    [/^כרגע רק באתר gps\.hakohanim\.org\.$/, 'For now only on the gps.hakohanim.org website.'],
+    [/^הנתונים נאספו ב-(\d{4}-\d{2}-\d{2})\.$/, 'Data collected $1.']);
+  // המילון נכנס למילון המשותף לפני ש-i18n.js מעתיק אותו
+  if (window.MapUI) window.MapUI.EN = Object.assign({}, window.MapUI.EN || {}, EN);
+  // מחרוזות דינמיות (מונה, שם יום) — שלב נוסף באותה שיטה, פעיל רק כשהממשק באנגלית
+  (function () {
+    const ATTRS = ['title', 'placeholder', 'aria-label', 'alt'];
+    const tr = s => {
+      const t = String(s == null ? '' : s).trim(); if (!t || !/[א-ת]/.test(t)) return null;
+      for (const [re, to] of EN_P) if (re.test(t)) return String(s).replace(t, t.replace(re, to));
+      return null;
+    };
+    function apply(root) {
+      if (root.nodeType === 3) { const r = tr(root.nodeValue); if (r !== null && r !== root.nodeValue) root.nodeValue = r; return; }
+      if (!root.querySelectorAll) return;
+      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = [];
+      while (tw.nextNode()) nodes.push(tw.currentNode);
+      for (const n of nodes) {
+        if (n.parentElement && n.parentElement.closest('textarea,script,style,pre,.no-i18n')) continue;
+        const r = tr(n.nodeValue); if (r !== null && r !== n.nodeValue) n.nodeValue = r;
+      }
+      const els = [root, ...root.querySelectorAll('[title],[placeholder],[aria-label],[alt]')];
+      for (const el of els) for (const a of ATTRS) { const v = el.getAttribute && el.getAttribute(a); if (v) { const r = tr(v); if (r !== null && r !== v) el.setAttribute(a, r); } }
+    }
+    let observer = null;
+    const english = () => !!(window.ERUV_I18N && window.ERUV_I18N.lang === 'en');
+    function start() {
+      if (observer || typeof MutationObserver === 'undefined' || !document.body) return;
+      observer = new MutationObserver(ms => {
+        if (!english()) return;
+        for (const m of ms) {
+          if (m.type === 'attributes') apply(m.target);
+          else if (m.type === 'characterData') apply(m.target);
+          else for (const n of m.addedNodes) n.nodeType === 1 ? apply(n) : n.nodeType === 3 && apply(n);
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    }
+    function sync() {
+      if (!english()) { if (observer) { observer.disconnect(); observer = null; } return; }
+      try { apply(document.body); } catch (e) { /* תקלה בתרגום לא שוברת את התוסף */ }
+      start();
+    }
+    if (typeof MutationObserver !== 'undefined') new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+    window.addEventListener('load', sync);
+    setTimeout(sync, 0);
+  })();
 })();
